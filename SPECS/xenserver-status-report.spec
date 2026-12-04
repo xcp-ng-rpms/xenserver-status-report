@@ -4,7 +4,7 @@
 Summary:        A program that generates status reports for a XenServer host
 Name:           xenserver-status-report
 Version: 2.1.2
-Release: 1%{?xsrel}.1%{?dist}
+Release: 1%{?xsrel}.2%{?dist}
 License:        GPLv2+
 Source0: xenserver-status-report-2.1.2.tar.gz
 # XCP-ng patches. We keep rebasing on XenServer's package: these patches
@@ -60,7 +60,7 @@ Requires:       grep
 Requires:       gzip
 Requires:       hdparm
 %if 0%{?xenserver} >= 9
-Requires:       hwloc-bugtool-plugin
+#Requires:       hwloc-bugtool-plugin
 %endif
 Requires:       iproute
 Requires:       iproute-tc
@@ -132,6 +132,9 @@ ln %{buildroot}/%{_mandir}/man1/%{bin0_name}.1 \
 %endif
 
 %changelog
+* Fri Dec 04 2026 Yann Dirson <yann.dirson@vates.tech> - 2.1.2-1.2
+- Comment out hwloc-bugtool-plugin dependency
+
 * Thu Oct 15 2026 Seb Hinderer <sebastien.hinderer@vates.tech> - 2.1.2-1.1
 - Update to upstream 2.1.2-1
 - Restore the list of required packages removed by XenServer in 2.1.0
