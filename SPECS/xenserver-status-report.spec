@@ -4,7 +4,7 @@
 Summary:        A program that generates status reports for a XenServer host
 Name:           xenserver-status-report
 Version: 2.1.2
-Release: 1%{?xsrel}.2%{?dist}
+Release: 1%{?xsrel}.2~yd.1%{?dist}
 License:        GPLv2+
 Source0: xenserver-status-report-2.1.2.tar.gz
 # XCP-ng patches. We keep rebasing on XenServer's package: these patches
