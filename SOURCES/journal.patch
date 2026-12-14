@@ -1,0 +1,41 @@
+--- a/xen-bugtool	2026-12-08 15:51:42.871917470 +0100
++++ b/xen-bugtool	2026-12-08 15:51:42.891699935 +0100
+@@ -176,6 +176,7 @@
+ OPENVSWITCH_CONF_DB = '/run/openvswitch/conf.db'
+ OPENVSWITCH_VSWITCHD_PID = '/var/run/openvswitch/ovs-vswitchd.pid'
+ VAR_LOG_DIR = '/var/log/'
++JOURNAL_DIR = '/var/log/journal'
+ XENSOURCE_INVENTORY = '/etc/xensource-inventory'
+ OEM_CONFIG_DIR = '/var/xsconfig'
+ OEM_CONFIG_FILES_RE = re.compile(r'^.*xensource-inventory$')
+@@ -364,6 +365,7 @@
+ CAP_HDPARM_T             = 'hdparm-t'
+ CAP_HIGH_AVAILABILITY    = 'high-availability'
+ CAP_HOST_CRASHDUMP_LOGS  = 'host-crashdump-logs'
++CAP_JOURNAL              = 'journal'
+ CAP_KERNEL_INFO          = 'kernel-info'
+ CAP_LOSETUP_A            = 'loopback-devices'
+ CAP_MULTIPATH            = 'multipath'
+@@ -433,6 +435,8 @@
+     min_time=20, max_time=90, checked=False, hidden=True)
+ cap(CAP_HIGH_AVAILABILITY,   PII_MAYBE,                 max_size=5*MB)
+ cap(CAP_HOST_CRASHDUMP_LOGS, PII_MAYBE)
++cap(CAP_JOURNAL,             PII_MAYBE,                 max_size=500*MB,
++    mime=MIME_DATA)
+ cap(CAP_KERNEL_INFO,         PII_MAYBE,                 max_size=360*KB,
+     max_time=50)
+ cap(CAP_LOSETUP_A,           PII_MAYBE,                 max_size=KB, max_time=5)
+@@ -1191,6 +1195,13 @@
+         cmd_output(CAP_SYSTEM_LOGS, [DMESG])
+     file_output(CAP_SYSTEM_LOGS, [LWIDENTITY_JOIN_LOG, HOSTS_LWIDENTITY_ORIG])
+ 
++    # The persistent systemd journal, as journald writes it: it can be read
++    # with "journalctl -D <directory>". Newest files first, so that the size
++    # limit leaves out the oldest ones.
++    journal_files = glob.glob(os.path.join(JOURNAL_DIR, '*', '*.journal*'))
++    journal_files.sort(key=os.path.getmtime, reverse=True)
++    file_output(CAP_JOURNAL, journal_files)
++
+     cmd_output(CAP_SYSTEM_SERVICES, [SYSTEMCTL, 'status'])
+ 
+     #file_output(CAP_TAPDISK_LOGS,

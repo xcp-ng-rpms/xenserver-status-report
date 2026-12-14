@@ -18,6 +18,9 @@ Patch1002: 0002-Collect-all-the-rotated-log-files-not-only-the-first.patch
 Patch1003: 0003-Stop-calling-driver-tool.patch
 # Stop calling nft and firewall-cmd
 Patch1004: 0004-Stop-calling-nft-and-firewall-cmd.patch
+# journald logs
+Patch1005: journal.patch
+
 BuildArch:      noarch
 %if 0%{?xenserver} < 9
 BuildRequires:  help2man
@@ -134,6 +137,7 @@ ln %{buildroot}/%{_mandir}/man1/%{bin0_name}.1 \
 %changelog
 * Fri Dec 04 2026 Yann Dirson <yann.dirson@vates.tech> - 2.1.2-1.2
 - Comment out hwloc-bugtool-plugin dependency
+- Add collection of journald logs
 
 * Thu Oct 15 2026 Seb Hinderer <sebastien.hinderer@vates.tech> - 2.1.2-1.1
 - Update to upstream 2.1.2-1
